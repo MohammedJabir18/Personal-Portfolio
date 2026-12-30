@@ -2,113 +2,93 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ========================================
-   FONTS (FontShare + Google)
-   ======================================== */
-@import url("https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500,600,700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap");
-
-/* ========================================
-   BASE LAYER
-   ======================================== */
 @layer base {
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
   }
 
-  html {
-    scroll-behavior: auto;
-    /* Lenis handles smooth scroll */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
-    @apply bg-noir-bg text-noir-text antialiased;
-    font-family: "Geist Mono", monospace;
+    background-color: #07090f;
+    color: #e2e8f0;
     overflow-x: hidden;
   }
 
   ::selection {
-    @apply bg-neon-blue/30 text-white;
+    background-color: rgba(56, 189, 248, 0.25);
+    color: #ffffff;
   }
 
-  /* Thin neon scrollbar */
-  ::-webkit-scrollbar {
-    width: 4px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #030303;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #3b82f6, #8b5cf6);
-    border-radius: 10px;
-  }
-
-  /* Links default */
-  a {
-    @apply text-inherit no-underline;
+  :focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
   }
 }
 
+/* Subtle engineering grid background */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
 
-/* ========================================
-   UTILITY CLASSES
-   ======================================== */
-@layer utilities {
-  .text-gradient {
-    @apply bg-gradient-neon bg-clip-text text-transparent;
-  }
+/* Modern Web Guidance: Native <dialog> modal scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  max-width: min(960px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+}
 
-  .glow-blue {
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3), 0 0 60px rgba(59, 130, 246, 0.1);
-  }
+dialog::backdrop {
+  background: rgba(3, 6, 14, 0.82);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
 
-  .glow-purple {
-    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3), 0 0 60px rgba(139, 92, 246, 0.1);
-  }
+/* Modern Web Guidance: Validate input only after user interaction */
+.field-input:user-invalid {
+  border-color: #f87171;
+  background-color: rgba(248, 113, 113, 0.06);
+}
 
-  .glow-neon {
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.2), 0 0 40px rgba(139, 92, 246, 0.1), 0 0 80px rgba(59, 130, 246, 0.05);
-  }
+.field-input:user-valid {
+  border-color: rgba(16, 185, 129, 0.55);
+}
 
-  .border-glow {
-    border: 1px solid rgba(59, 130, 246, 0.2);
-    transition: border-color 0.3s ease;
-  }
+.field-error {
+  display: none;
+}
 
-  .border-glow:hover {
-    border-color: rgba(59, 130, 246, 0.5);
-  }
+.field-input:user-invalid + .field-error {
+  display: flex;
+}
 
-  .glass {
-    @apply bg-white/5 backdrop-blur-md border border-white/10;
+/* Opt-in compositor motion only when user has no reduced-motion preference */
+@media (prefers-reduced-motion: no-preference) {
+  .card-lift {
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease;
   }
+  .card-lift:hover {
+    transform: translateY(-2px);
+  }
+}
 
-  .glass-strong {
-    @apply bg-white/10 backdrop-blur-xl border border-white/15;
-  }
-
-  /* Grainy gradient background */
-  .grainy-gradient {
-    position: relative;
-  }
-
-  .grainy-gradient::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
-      radial-gradient(ellipse at 40% 80%, rgba(59, 130, 246, 0.04) 0%, transparent 50%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* Section container */
-  .section-container {
-    @apply max-w-7xl mx-auto px-6 md:px-8 lg:px-12;
-  }
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }

@@ -1,19 +1,21 @@
 import Navbar from "@/components/sections/navbar";
 import Hero from "@/components/sections/hero";
-import AboutBento from "@/components/sections/about-bento";
-import Experience from "@/components/sections/experience";
-import Projects from "@/components/sections/projects";
-import Contact from "@/components/sections/contact";
+import SystemsSection from "@/components/sections/systems";
+import StackBento from "@/components/sections/stack-bento";
+import ExperienceSection from "@/components/sections/experience";
+import ContactSection from "@/components/sections/contact";
 
 export default function Home() {
-    return (
-        <main>
-            <Navbar />
-            <Hero />
-            <AboutBento />
-            <Experience />
-            <Projects />
-            <Contact />
-        </main>
-    );
+  return (
+    <div className="min-h-screen bg-obsidian-bg text-slate-200">
+      <Navbar />
+      <main>
+        <Hero />
+        <SystemsSection />
+        <StackBento />
+        <ExperienceSection />
+      </main>
+      <ContactSection />
+    </div>
+  );
 }

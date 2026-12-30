@@ -4,7 +4,7 @@ const nextConfig = {
         formats: ['image/avif', 'image/webp'],
     },
     experimental: {
-        optimizePackageImports: ['lucide-react', 'framer-motion'],
+        optimizePackageImports: ['lucide-react'],
     },
     compress: true,
     async headers() {
